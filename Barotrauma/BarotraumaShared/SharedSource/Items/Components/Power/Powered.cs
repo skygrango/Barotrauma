@@ -206,10 +206,13 @@ namespace Barotrauma.Items.Components
             set;
         }
 
+        public ulong ComponentId { get; private set; }
+
         public Powered(Item item, ContentXElement element)
             : base(item, element)
         {
             poweredList.Add(this);
+            ComponentId = RustPowerGrid.RegisterComponent(this);
             InitProjectSpecific(element);
         }
 
@@ -454,6 +457,9 @@ namespace Barotrauma.Items.Components
         /// <param name="deltaTime"></param>
         public static void UpdatePower(float deltaTime)
         {
+            RustPowerGrid.UpdatePower_Rust(deltaTime);
+
+            /*
             //Don't update the power if the round is ending
             if (GameMain.GameSession != null && GameMain.GameSession.RoundEnding)
             {
@@ -461,7 +467,6 @@ namespace Barotrauma.Items.Components
             }
 
             //Only update the power at the given update interval
-            /*
             //Not use currently as update interval of 1/60
             if (updateTimer > 0.0f)
             {
@@ -469,7 +474,6 @@ namespace Barotrauma.Items.Components
                 return;
             }
             updateTimer = UpdateInterval;
-            */
 
 #if CLIENT
             System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
@@ -639,6 +643,7 @@ namespace Barotrauma.Items.Components
             sw.Stop();
             GameMain.PerformanceCounter.AddElapsedTicks("Update:Power", sw.ElapsedTicks);
 #endif
+            */
         }
 
         /// <summary>
